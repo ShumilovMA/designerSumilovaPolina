@@ -234,77 +234,216 @@
             transition: all 0.3s;
         }
 
-        .slide-project {
-            display: flex;
-            flex-direction: column;
-            justify-content: stretch;
+        /* ===== СЛАЙД 3: ГАЛЕРЕЯ ПРОЕКТОВ ===== */
+        .slide-projects {
+            justify-content: center;
             padding: var(--slide-pad-top) var(--slide-pad-x) var(--slide-pad-bottom);
         }
 
-        .project-visual {
-            position: relative;
+        .projects-header {
+            margin-bottom: 1.5rem;
+            flex-shrink: 0;
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.2rem;
             flex: 1 1 auto;
             min-height: 0;
-            border-radius: 4px;
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+            padding-bottom: 0.5rem;
+        }
+
+        .projects-grid::-webkit-scrollbar { display: none; }
+
+        /* ===== КАРТОЧКА ТЕМАТИКИ ===== */
+        .project-category-card {
+            display: flex;
+            flex-direction: column;
+            gap: 0.7rem;
+        }
+
+        .project-category-title {
+            display: flex;
+            align-items: baseline;
+            gap: 0.7rem;
+            flex-shrink: 0;
+        }
+
+        .project-category-title .cat-num {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-size: 0.8rem;
+            color: var(--accent);
+        }
+
+        .project-category-title .cat-name {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.2rem, 4.5vw, 1.6rem);
+            font-weight: 400;
+        }
+
+        .project-category-title .cat-desc {
+            font-size: 0.7rem;
+            color: var(--muted);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-left: auto;
+        }
+
+        /* ===== КАРУСЕЛЬ ===== */
+        .carousel {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 16/10;
+            border-radius: 6px;
             overflow: hidden;
+            background: var(--light-border);
+        }
+
+        .carousel-track {
+            display: flex;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .carousel-slide {
+            position: relative;
+            flex: 0 0 100%;
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            cursor: pointer;
+        }
+
+        /* Затемнение и текст при наведении */
+        .carousel-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(26, 26, 26, 0.75);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 1.5rem;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+            z-index: 2;
+        }
+
+        .carousel-slide:hover .carousel-overlay,
+        .carousel-slide:active .carousel-overlay {
+            opacity: 1;
+        }
+
+        .carousel-overlay-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.1rem, 4vw, 1.5rem);
+            color: #fff;
+            margin-bottom: 0.6rem;
+            font-weight: 400;
+            transform: translateY(10px);
+            transition: transform 0.4s ease;
+        }
+
+        .carousel-overlay-desc {
+            font-size: clamp(0.7rem, 2.8vw, 0.85rem);
+            color: rgba(255,255,255,0.8);
+            font-weight: 300;
+            line-height: 1.5;
+            max-width: 400px;
+            transform: translateY(10px);
+            transition: transform 0.4s 0.05s ease;
+        }
+
+        .carousel-slide:hover .carousel-overlay-title,
+        .carousel-slide:hover .carousel-overlay-desc,
+        .carousel-slide:active .carousel-overlay-title,
+        .carousel-slide:active .carousel-overlay-desc {
+            transform: translateY(0);
+        }
+
+        /* Стрелки карусели */
+        .carousel-arrow {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            border: none;
+            background: rgba(245, 242, 237, 0.9);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
             display: flex;
             align-items: center;
             justify-content: center;
-            margin-bottom: 1.2rem;
+            cursor: pointer;
+            z-index: 3;
+            transition: all 0.2s;
+            touch-action: manipulation;
+            opacity: 0.85;
         }
 
-        .project-visual-bg {
+        .carousel-arrow:hover {
+            background: #fff;
+            transform: translateY(-50%) scale(1.05);
+        }
+
+        .carousel-arrow:active {
+            transform: translateY(-50%) scale(0.95);
+        }
+
+        .carousel-arrow:disabled {
+            opacity: 0.3;
+            cursor: not-allowed;
+        }
+
+        .carousel-arrow svg {
+            width: 16px;
+            height: 16px;
+            stroke: var(--dark);
+        }
+
+        .carousel-arrow.prev { left: 0.7rem; }
+        .carousel-arrow.next { right: 0.7rem; }
+
+        /* Точки-индикаторы карусели */
+        .carousel-dots {
             position: absolute;
-            inset: 0;
-            transition: transform 0.8s ease;
-        }
-
-        .project-number-big {
-            font-family: 'Playfair Display', serif;
-            font-size: clamp(3.5rem, 20vw, 10rem);
-            color: rgba(255,255,255,0.25);
-            font-weight: 600;
-            line-height: 1;
-            z-index: 1;
-        }
-
-        .project-info {
-            flex: 0 0 auto;
+            bottom: 0.7rem;
+            left: 50%;
+            transform: translateX(-50%);
             display: flex;
-            flex-direction: column;
-            justify-content: flex-start;
-            background: var(--bg);
-        }
-
-        .project-info h2 {
-            font-size: clamp(1.4rem, 6vw, 2.2rem);
-            margin-bottom: 0.7rem;
-        }
-
-        .project-tags {
-            display: flex;
-            flex-wrap: wrap;
             gap: 0.4rem;
-            margin: 0.6rem 0 0.8rem;
+            z-index: 3;
         }
 
-        .project-tag {
-            font-size: 0.6rem;
-            text-transform: uppercase;
-            letter-spacing: 0.08em;
-            color: var(--accent);
-            border: 1px solid var(--accent);
-            padding: 0.22rem 0.6rem;
-            border-radius: 50px;
+        .carousel-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            border: none;
+            background: rgba(255,255,255,0.5);
+            cursor: pointer;
+            padding: 0;
+            transition: all 0.3s;
+            touch-action: manipulation;
         }
 
-        .project-desc {
-            color: var(--muted);
-            font-weight: 300;
-            line-height: 1.5;
-            font-size: 0.85rem;
+        .carousel-dot.active {
+            background: #fff;
+            transform: scale(1.3);
         }
 
+        /* ===== СЛАЙД КОНТАКТЫ ===== */
         .slide-contact {
             background: var(--dark);
             color: var(--bg);
@@ -552,6 +691,7 @@
             width: 0;
         }
 
+        /* ===== ПЛАНШЕТЫ ===== */
         @media (min-width: 700px) {
             :root {
                 --slide-pad-top: calc(6vh + var(--safe-top));
@@ -571,25 +711,14 @@
 
             .about-photo-text { font-size: 1.1rem; padding: 2rem; }
 
-            .slide-project {
-                display: grid;
+            .projects-grid {
                 grid-template-columns: 1fr 1fr;
-                grid-template-rows: 1fr;
-                gap: 4vw;
+                gap: 1.5rem;
             }
 
-            .project-visual {
-                margin-bottom: 0;
-                height: 100%;
-            }
+            .carousel { aspect-ratio: 4/3; }
 
-            .project-info {
-                justify-content: center;
-            }
-
-            .project-info h2 { font-size: clamp(1.8rem, 3.5vw, 2.5rem); }
-
-            .project-desc { font-size: 1rem; }
+            .carousel-arrow { width: 42px; height: 42px; }
 
             .nav-dot { width: 18px; height: 18px; }
             .nav-dot::before { width: 9px; height: 9px; }
@@ -603,6 +732,7 @@
             .subtitle { font-size: clamp(0.95rem, 3vw, 1.1rem); }
         }
 
+        /* ===== ДЕСКТОП ===== */
         @media (min-width: 1000px) {
             :root {
                 --slide-pad-top: calc(6vh + var(--safe-top));
@@ -651,6 +781,7 @@
             .nav-dot:hover::before { transform: scale(1.2); border-color: var(--accent); }
         }
 
+        /* ===== ЛАНДШАФТ НА ТЕЛЕФОНЕ ===== */
         @media (max-height: 500px) and (orientation: landscape) {
             :root {
                 --slide-pad-top: calc(3vh + var(--safe-top));
@@ -673,16 +804,12 @@
 
             .about-photo { max-height: 60vh; aspect-ratio: auto; max-width: 180px; }
 
-            .slide-project {
-                display: grid;
+            .projects-grid {
                 grid-template-columns: 1fr 1fr;
-                grid-template-rows: 1fr;
-                gap: 3vw;
+                gap: 1rem;
             }
 
-            .project-visual { height: 100%; margin-bottom: 0; }
-
-            .project-info { justify-content: center; }
+            .carousel { aspect-ratio: 16/9; }
 
             .nav-dots, .slide-counter {
                 bottom: calc(1vh + var(--safe-bottom));
@@ -714,11 +841,8 @@
         <ul class="menu-list" id="menuList">
             <li><a class="menu-item" data-goto="0" href="#"><span class="menu-item-num">01</span><span class="menu-item-text"><span class="menu-item-name">Титульный</span><span class="menu-item-sub">Полина Шумилова</span></span></a></li>
             <li><a class="menu-item" data-goto="1" href="#"><span class="menu-item-num">02</span><span class="menu-item-text"><span class="menu-item-name">Обо мне</span><span class="menu-item-sub">Навыки и подход</span></span></a></li>
-            <li><a class="menu-item" data-goto="2" href="#"><span class="menu-item-num">03</span><span class="menu-item-text"><span class="menu-item-name">VERBENA</span><span class="menu-item-sub">Айдентика</span></span></a></li>
-            <li><a class="menu-item" data-goto="3" href="#"><span class="menu-item-num">04</span><span class="menu-item-text"><span class="menu-item-name">SOL</span><span class="menu-item-sub">Упаковка</span></span></a></li>
-            <li><a class="menu-item" data-goto="4" href="#"><span class="menu-item-num">05</span><span class="menu-item-text"><span class="menu-item-name">Галерея «Форма»</span><span class="menu-item-sub">Digital</span></span></a></li>
-            <li><a class="menu-item" data-goto="5" href="#"><span class="menu-item-num">06</span><span class="menu-item-text"><span class="menu-item-name">Litera</span><span class="menu-item-sub">Полиграфия</span></span></a></li>
-            <li><a class="menu-item" data-goto="6" href="#"><span class="menu-item-num">07</span><span class="menu-item-text"><span class="menu-item-name">Контакты</span><span class="menu-item-sub">Связаться со мной</span></span></a></li>
+            <li><a class="menu-item" data-goto="2" href="#"><span class="menu-item-num">03</span><span class="menu-item-text"><span class="menu-item-name">Работы</span><span class="menu-item-sub">4 направления</span></span></a></li>
+            <li><a class="menu-item" data-goto="3" href="#"><span class="menu-item-num">04</span><span class="menu-item-text"><span class="menu-item-name">Контакты</span><span class="menu-item-sub">Связаться со мной</span></span></a></li>
         </ul>
     </aside>
 
@@ -751,75 +875,172 @@
             </div>
         </div>
 
-        <div class="slide slide-project" data-slide="2">
-            <div class="project-visual">
-                <div class="project-visual-bg" style="background: linear-gradient(135deg, #2c3e50, #4a6274);"></div>
-                <div class="project-number-big">01</div>
+        <!-- СЛАЙД 3: РАБОТЫ (4 тематики с каруселями) -->
+        <div class="slide slide-projects" data-slide="2">
+            <div class="projects-header">
+                <p class="slide-label anim">02 — Избранные работы</p>
+                <h2 class="anim">4 направления</h2>
             </div>
-            <div class="project-info">
-                <p class="slide-label anim">Айдентика</p>
-                <h2 class="anim">VERBENA</h2>
-                <div class="project-tags anim">
-                    <span class="project-tag">Логотип</span>
-                    <span class="project-tag">Фирменный стиль</span>
-                    <span class="project-tag">Носители</span>
+
+            <div class="projects-grid">
+
+                <!-- Тематика 1: Айдентика -->
+                <div class="project-category-card anim">
+                    <div class="project-category-title">
+                        <span class="cat-num">01</span>
+                        <span class="cat-name">Айдентика</span>
+                        <span class="cat-desc">VERBENA</span>
+                    </div>
+                    <div class="carousel" data-carousel>
+                        <div class="carousel-track">
+                            <div class="carousel-slide" style="background: linear-gradient(135deg, #2c3e50, #4a6274);">
+                                <div class="carousel-overlay">
+                                    <div class="carousel-overlay-title">Логотип</div>
+                                    <div class="carousel-overlay-desc">Рукописная графика и воздушная типографика для цветочной студии</div>
+                                </div>
+                            </div>
+                            <div class="carousel-slide" style="background: linear-gradient(135deg, #34495e, #5d7a8c);">
+                                <div class="carousel-overlay">
+                                    <div class="carousel-overlay-title">Фирменный стиль</div>
+                                    <div class="carousel-overlay-desc">Натуральная палитра и авторский подход к каждому носителю</div>
+                                </div>
+                            </div>
+                            <div class="carousel-slide" style="background: linear-gradient(135deg, #1a252f, #3d566e);">
+                                <div class="carousel-overlay">
+                                    <div class="carousel-overlay-title">Носители</div>
+                                    <div class="carousel-overlay-desc">Визитки, упаковка, открытки — единый визуальный язык</div>
+                                </div>
+                            </div>
+                        </div>
+                        <button class="carousel-arrow prev" aria-label="Предыдущее">
+                            <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
+                        </button>
+                        <button class="carousel-arrow next" aria-label="Следующее">
+                            <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+                        </button>
+                        <div class="carousel-dots"></div>
+                    </div>
                 </div>
-                <p class="project-desc anim">Фирменный стиль цветочной студии. Задача — передать естественность и авторский подход. Решение: рукописная графика, натуральная палитра и воздушная типографика.</p>
+
+                <!-- Тематика 2: Упаковка -->
+                <div class="project-category-card anim">
+                    <div class="project-category-title">
+                        <span class="cat-num">02</span>
+                        <span class="cat-name">Упаковка</span>
+                        <span class="cat-desc">SOL</span>
+                    </div>
+                    <div class="carousel" data-carousel>
+                        <div class="carousel-track">
+                            <div class="carousel-slide" style="background: linear-gradient(135deg, #d4a574, #b8845a);">
+                                <div class="carousel-overlay">
+                                    <div class="carousel-overlay-title">Концепция</div>
+                                    <div class="carousel-overlay-desc">Косметика на основе морской соли — минимализм и тактильность</div>
+                                </div>
+                            </div>
+                            <div class="carousel-slide" style="background: linear-gradient(135deg, #c99560, #a87748);">
+                                <div class="carousel-overlay">
+                                    <div class="carousel-overlay-title">Этикетка</div>
+                                    <div class="carousel-overlay-desc">Матовые поверхности, тиснение и сдержанная цветовая гамма</div>
+                                </div>
+                            </div>
+                            <div class="carousel-slide" style="background: linear-gradient(135deg, #e0b889, #c49466);">
+                                <div class="carousel-overlay">
+                                    <div class="carousel-overlay-title">3D-визуализация</div>
+                                    <div class="carousel-overlay-desc">Фотореалистичные мокапы для презентации линейки</div>
+                                </div>
+                            </div>
+                        </div>
+                        <button class="carousel-arrow prev" aria-label="Предыдущее">
+                            <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
+                        </button>
+                        <button class="carousel-arrow next" aria-label="Следующее">
+                            <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+                        </button>
+                        <div class="carousel-dots"></div>
+                    </div>
+                </div>
+
+                <!-- Тематика 3: Digital -->
+                <div class="project-category-card anim">
+                    <div class="project-category-title">
+                        <span class="cat-num">03</span>
+                        <span class="cat-name">Digital</span>
+                        <span class="cat-desc">Галерея «Форма»</span>
+                    </div>
+                    <div class="carousel" data-carousel>
+                        <div class="carousel-track">
+                            <div class="carousel-slide" style="background: linear-gradient(135deg, #6b7b8d, #8fa3b8);">
+                                <div class="carousel-overlay">
+                                    <div class="carousel-overlay-title">Сайт</div>
+                                    <div class="carousel-overlay-desc">Строгая сетка и крупная типографика для галереи искусства</div>
+                                </div>
+                            </div>
+                            <div class="carousel-slide" style="background: linear-gradient(135deg, #5a6a7a, #7b91a6);">
+                                <div class="carousel-overlay">
+                                    <div class="carousel-overlay-title">Соцсети</div>
+                                    <div class="carousel-overlay-desc">Гибкая система шаблонов для анонсов выставок</div>
+                                </div>
+                            </div>
+                            <div class="carousel-slide" style="background: linear-gradient(135deg, #7d8d9f, #a0b4c7);">
+                                <div class="carousel-overlay">
+                                    <div class="carousel-overlay-title">Афиши</div>
+                                    <div class="carousel-overlay-desc">Серия плакатов с экспериментальной вёрсткой</div>
+                                </div>
+                            </div>
+                        </div>
+                        <button class="carousel-arrow prev" aria-label="Предыдущее">
+                            <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
+                        </button>
+                        <button class="carousel-arrow next" aria-label="Следующее">
+                            <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+                        </button>
+                        <div class="carousel-dots"></div>
+                    </div>
+                </div>
+
+                <!-- Тематика 4: Полиграфия -->
+                <div class="project-category-card anim">
+                    <div class="project-category-title">
+                        <span class="cat-num">04</span>
+                        <span class="cat-name">Полиграфия</span>
+                        <span class="cat-desc">Litera</span>
+                    </div>
+                    <div class="carousel" data-carousel>
+                        <div class="carousel-track">
+                            <div class="carousel-slide" style="background: linear-gradient(135deg, #8b6f5c, #a8896f);">
+                                <div class="carousel-overlay">
+                                    <div class="carousel-overlay-title">Обложки</div>
+                                    <div class="carousel-overlay-desc">Серия книжных обложек для независимого издательства</div>
+                                </div>
+                            </div>
+                            <div class="carousel-slide" style="background: linear-gradient(135deg, #7a5f4d, #977a60);">
+                                <div class="carousel-overlay">
+                                    <div class="carousel-overlay-title">Вёрстка</div>
+                                    <div class="carousel-overlay-desc">Единая модульная сетка и экспериментальная типографика</div>
+                                </div>
+                            </div>
+                            <div class="carousel-slide" style="background: linear-gradient(135deg, #9c7d64, #b89a7f);">
+                                <div class="carousel-overlay">
+                                    <div class="carousel-overlay-title">Серия</div>
+                                    <div class="carousel-overlay-desc">Ограниченная палитра и узнаваемый визуальный ритм</div>
+                                </div>
+                            </div>
+                        </div>
+                        <button class="carousel-arrow prev" aria-label="Предыдущее">
+                            <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
+                        </button>
+                        <button class="carousel-arrow next" aria-label="Следующее">
+                            <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+                        </button>
+                        <div class="carousel-dots"></div>
+                    </div>
+                </div>
+
             </div>
         </div>
 
-        <div class="slide slide-project" data-slide="3">
-            <div class="project-visual">
-                <div class="project-visual-bg" style="background: linear-gradient(135deg, #d4a574, #b8845a);"></div>
-                <div class="project-number-big">02</div>
-            </div>
-            <div class="project-info">
-                <p class="slide-label anim">Упаковка</p>
-                <h2 class="anim">SOL</h2>
-                <div class="project-tags anim">
-                    <span class="project-tag">Упаковка</span>
-                    <span class="project-tag">Этикетка</span>
-                    <span class="project-tag">3D-визуализация</span>
-                </div>
-                <p class="project-desc anim">Косметика на основе морской соли. Минималистичная упаковка с акцентом на тактильность: матовые поверхности, тиснение и сдержанная цветовая гамма.</p>
-            </div>
-        </div>
-
-        <div class="slide slide-project" data-slide="4">
-            <div class="project-visual">
-                <div class="project-visual-bg" style="background: linear-gradient(135deg, #6b7b8d, #8fa3b8);"></div>
-                <div class="project-number-big">03</div>
-            </div>
-            <div class="project-info">
-                <p class="slide-label anim">Digital</p>
-                <h2 class="anim">Галерея «Форма»</h2>
-                <div class="project-tags anim">
-                    <span class="project-tag">Сайт</span>
-                    <span class="project-tag">Соцсети</span>
-                    <span class="project-tag">Афиши</span>
-                </div>
-                <p class="project-desc anim">Визуальная система для галереи современного искусства. Строгая сетка, крупная типографика и гибкая система шаблонов для анонсов выставок.</p>
-            </div>
-        </div>
-
-        <div class="slide slide-project" data-slide="5">
-            <div class="project-visual">
-                <div class="project-visual-bg" style="background: linear-gradient(135deg, #8b6f5c, #a8896f);"></div>
-                <div class="project-number-big">04</div>
-            </div>
-            <div class="project-info">
-                <p class="slide-label anim">Полиграфия</p>
-                <h2 class="anim">Litera</h2>
-                <div class="project-tags anim">
-                    <span class="project-tag">Обложки</span>
-                    <span class="project-tag">Вёрстка</span>
-                    <span class="project-tag">Серия</span>
-                </div>
-                <p class="project-desc anim">Серия книжных обложек для независимого издательства. Единая модульная сетка, экспериментальная типографика и ограниченная палитра.</p>
-            </div>
-        </div>
-
-        <div class="slide slide-contact" data-slide="6">
+        <!-- СЛАЙД 4: КОНТАКТЫ -->
+        <div class="slide slide-contact" data-slide="3">
             <p class="slide-label anim">Давайте работать</p>
             <h1 class="anim">Обсудим<br>ваш <em>проект</em>?</h1>
             <p class="subtitle anim" style="color: rgba(255,255,255,0.6); margin-bottom: 0.7rem;">Открыта к новым проектам и коллаборациям</p>
@@ -837,20 +1058,18 @@
     <div class="slide-counter">
         <span class="counter-current" id="counterCurrent">01</span>
         <span class="counter-line"></span>
-        <span id="counterTotal">07</span>
+        <span id="counterTotal">04</span>
     </div>
 
     <div class="nav-dots" id="navDots">
         <button class="nav-dot active" data-goto="0" data-name="Титульный" aria-label="Слайд 1"></button>
         <button class="nav-dot" data-goto="1" data-name="Обо мне" aria-label="Слайд 2"></button>
-        <button class="nav-dot" data-goto="2" data-name="VERBENA" aria-label="Слайд 3"></button>
-        <button class="nav-dot" data-goto="3" data-name="SOL" aria-label="Слайд 4"></button>
-        <button class="nav-dot" data-goto="4" data-name="Галерея «Форма»" aria-label="Слайд 5"></button>
-        <button class="nav-dot" data-goto="5" data-name="Litera" aria-label="Слайд 6"></button>
-        <button class="nav-dot" data-goto="6" data-name="Контакты" aria-label="Слайд 7"></button>
+        <button class="nav-dot" data-goto="2" data-name="Работы" aria-label="Слайд 3"></button>
+        <button class="nav-dot" data-goto="3" data-name="Контакты" aria-label="Слайд 4"></button>
     </div>
 
     <script>
+        /* ===== НАВИГАЦИЯ ПО СЛАЙДАМ ===== */
         const slides = document.querySelectorAll('.slide');
         const totalSlides = slides.length;
         const counterCurrent = document.getElementById('counterCurrent');
@@ -923,6 +1142,8 @@
 
         document.addEventListener('keydown', (e) => {
             if (e.key === 'Escape') { closeMenu(); return; }
+            // Не переключаем слайд, если фокус внутри карусели и нажата стрелка
+            if (e.target.closest && e.target.closest('.carousel')) return;
             if (e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === ' ') {
                 e.preventDefault();
                 nextSlide();
@@ -939,6 +1160,7 @@
         let wheelTimeout = false;
         document.addEventListener('wheel', (e) => {
             if (wheelTimeout || menuPanel.classList.contains('open')) return;
+            if (e.target.closest && e.target.closest('.projects-grid')) return;
             wheelTimeout = true;
             setTimeout(() => { wheelTimeout = false; }, 600);
             if (e.deltaY > 0) nextSlide();
@@ -947,24 +1169,18 @@
 
         document.addEventListener('touchstart', (e) => {
             if (menuPanel.classList.contains('open')) return;
+            if (e.target.closest && e.target.closest('.projects-grid')) return;
             touchStartY = e.changedTouches[0].screenY;
             touchStartX = e.changedTouches[0].screenX;
         }, { passive: true });
 
         document.addEventListener('touchend', (e) => {
             if (menuPanel.classList.contains('open')) return;
+            if (e.target.closest && e.target.closest('.projects-grid')) return;
             const touchEndY = e.changedTouches[0].screenY;
             const touchEndX = e.changedTouches[0].screenX;
             const diffY = touchStartY - touchEndY;
             const diffX = touchStartX - touchEndX;
-
-            const activeSlide = slides[currentSlide];
-            const isScrollable = activeSlide.scrollHeight > activeSlide.clientHeight + 10;
-            const scrollTop = activeSlide.scrollTop;
-            const scrollBottom = activeSlide.scrollHeight - activeSlide.clientHeight - scrollTop;
-
-            if (isScrollable && diffY > 50 && scrollBottom > 20) return;
-            if (isScrollable && diffY < -50 && scrollTop > 20) return;
 
             if (Math.abs(diffY) > Math.abs(diffX) && Math.abs(diffY) > 50) {
                 if (diffY > 0) nextSlide();
@@ -977,6 +1193,67 @@
 
         progressBar.style.width = (1 / totalSlides * 100) + '%';
         menuItems[0].classList.add('active');
+
+        /* ===== КАРУСЕЛИ ВНУТРИ СЛАЙДА РАБОТ ===== */
+        document.querySelectorAll('[data-carousel]').forEach(carousel => {
+            const track = carousel.querySelector('.carousel-track');
+            const slideEls = carousel.querySelectorAll('.carousel-slide');
+            const prevBtn = carousel.querySelector('.carousel-arrow.prev');
+            const nextBtn = carousel.querySelector('.carousel-arrow.next');
+            const dotsContainer = carousel.querySelector('.carousel-dots');
+            let index = 0;
+            const total = slideEls.length;
+
+            // Создаём точки
+            slideEls.forEach((_, i) => {
+                const dot = document.createElement('button');
+                dot.className = 'carousel-dot' + (i === 0 ? ' active' : '');
+                dot.setAttribute('aria-label', 'Изображение ' + (i + 1));
+                dot.addEventListener('click', () => goTo(i));
+                dotsContainer.appendChild(dot);
+            });
+            const dots = dotsContainer.querySelectorAll('.carousel-dot');
+
+            function update() {
+                track.style.transform = `translateX(-${index * 100}%)`;
+                dots.forEach((d, i) => d.classList.toggle('active', i === index));
+                prevBtn.disabled = index === 0;
+                nextBtn.disabled = index === total - 1;
+            }
+
+            function goTo(i) {
+                if (i < 0 || i >= total) return;
+                index = i;
+                update();
+            }
+
+            prevBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                goTo(index - 1);
+            });
+            nextBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                goTo(index + 1);
+            });
+
+            // Свайп внутри карусели
+            let csX = 0, csY = 0;
+            carousel.addEventListener('touchstart', (e) => {
+                csX = e.changedTouches[0].screenX;
+                csY = e.changedTouches[0].screenY;
+            }, { passive: true });
+
+            carousel.addEventListener('touchend', (e) => {
+                const dx = csX - e.changedTouches[0].screenX;
+                const dy = csY - e.changedTouches[0].screenY;
+                if (Math.abs(dx) > Math.abs(dy) && Math.abs(dx) > 40) {
+                    if (dx > 0) goTo(index + 1);
+                    else goTo(index - 1);
+                }
+            }, { passive: true });
+
+            update();
+        });
     </script>
 
 </body>
