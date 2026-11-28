@@ -5,7 +5,7 @@ html
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Полина Шумилова — Графический дизайнер</title>
+    <title>Полина Шумилова — Портфолио</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
@@ -17,447 +17,60 @@ html
         }
 
         :root {
-            --bg: #faf9f7;
-            --text: #1a1a1a;
+            --bg: #f5f2ed;
+            --dark: #1a1a1a;
+            --accent: #b8956a;
             --muted: #8a8a8a;
-            --accent: #c9a87c;
-            --border: #e8e4df;
+            --light-border: #e0dbd3;
         }
 
-        body {
+        html, body {
+            height: 100%;
+            overflow: hidden;
             font-family: 'Inter', sans-serif;
-            background-color: var(--bg);
-            color: var(--text);
-            line-height: 1.6;
-            overflow-x: hidden;
+            background: var(--bg);
+            color: var(--dark);
         }
 
-        /* ===== НАВИГАЦИЯ ===== */
-        nav {
-            position: fixed;
-            top: 0;
-            width: 100%;
-            padding: 1.5rem 4vw;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            background: rgba(250, 249, 247, 0.85);
-            backdrop-filter: blur(12px);
-            z-index: 100;
-            border-bottom: 1px solid transparent;
-            transition: border-color 0.3s;
-        }
-
-        nav.scrolled {
-            border-bottom-color: var(--border);
-        }
-
-        .logo {
-            font-family: 'Playfair Display', serif;
-            font-size: 1.4rem;
-            font-weight: 600;
-            letter-spacing: 0.02em;
-            color: var(--text);
-            text-decoration: none;
-        }
-
-        .logo span {
-            color: var(--accent);
-        }
-
-        .nav-links {
-            display: flex;
-            gap: 2.5rem;
-            list-style: none;
-        }
-
-        .nav-links a {
-            text-decoration: none;
-            color: var(--muted);
-            font-size: 0.9rem;
-            font-weight: 500;
-            letter-spacing: 0.03em;
-            text-transform: uppercase;
-            transition: color 0.3s;
+        /* ===== КОНТЕЙНЕР ПРЕЗЕНТАЦИИ ===== */
+        .presentation {
             position: relative;
-        }
-
-        .nav-links a::after {
-            content: '';
-            position: absolute;
-            bottom: -4px;
-            left: 0;
-            width: 0;
-            height: 1px;
-            background: var(--accent);
-            transition: width 0.3s;
-        }
-
-        .nav-links a:hover {
-            color: var(--text);
-        }
-
-        .nav-links a:hover::after {
-            width: 100%;
-        }
-
-        /* ===== HERO ===== */
-        .hero {
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            padding: 0 4vw;
-            position: relative;
-        }
-
-        .hero-content {
-            max-width: 900px;
-        }
-
-        .hero-subtitle {
-            font-size: 0.85rem;
-            text-transform: uppercase;
-            letter-spacing: 0.2em;
-            color: var(--accent);
-            margin-bottom: 1.5rem;
-            font-weight: 500;
-            opacity: 0;
-            animation: fadeUp 0.8s 0.2s forwards;
-        }
-
-        .hero h1 {
-            font-family: 'Playfair Display', serif;
-            font-size: clamp(2.8rem, 8vw, 6.5rem);
-            font-weight: 400;
-            line-height: 1.05;
-            letter-spacing: -0.02em;
-            margin-bottom: 2rem;
-            opacity: 0;
-            animation: fadeUp 0.8s 0.4s forwards;
-        }
-
-        .hero h1 em {
-            font-style: italic;
-            color: var(--accent);
-        }
-
-        .hero-description {
-            font-size: clamp(1rem, 1.5vw, 1.15rem);
-            color: var(--muted);
-            max-width: 520px;
-            margin-bottom: 3rem;
-            font-weight: 300;
-            opacity: 0;
-            animation: fadeUp 0.8s 0.6s forwards;
-        }
-
-        .hero-cta {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.8rem;
-            padding: 1rem 2.2rem;
-            background: var(--text);
-            color: var(--bg);
-            text-decoration: none;
-            font-size: 0.85rem;
-            font-weight: 500;
-            letter-spacing: 0.05em;
-            text-transform: uppercase;
-            border-radius: 50px;
-            transition: all 0.3s;
-            opacity: 0;
-            animation: fadeUp 0.8s 0.8s forwards;
-        }
-
-        .hero-cta:hover {
-            background: var(--accent);
-            transform: translateY(-2px);
-        }
-
-        .hero-cta svg {
-            width: 16px;
-            height: 16px;
-            transition: transform 0.3s;
-        }
-
-        .hero-cta:hover svg {
-            transform: translateX(4px);
-        }
-
-        .scroll-hint {
-            position: absolute;
-            bottom: 3rem;
-            left: 4vw;
-            display: flex;
-            align-items: center;
-            gap: 0.8rem;
-            font-size: 0.75rem;
-            text-transform: uppercase;
-            letter-spacing: 0.15em;
-            color: var(--muted);
-            opacity: 0;
-            animation: fadeUp 0.8s 1.2s forwards;
-        }
-
-        .scroll-line {
-            width: 40px;
-            height: 1px;
-            background: var(--muted);
-            animation: pulse 2s infinite;
-        }
-
-        /* ===== СЕКЦИИ ===== */
-        section {
-            padding: 8rem 4vw;
-        }
-
-        .section-header {
-            display: flex;
-            align-items: baseline;
-            gap: 1.5rem;
-            margin-bottom: 4rem;
-        }
-
-        .section-number {
-            font-family: 'Playfair Display', serif;
-            font-style: italic;
-            color: var(--accent);
-            font-size: 1rem;
-        }
-
-        .section-title {
-            font-family: 'Playfair Display', serif;
-            font-size: clamp(2rem, 4vw, 3rem);
-            font-weight: 400;
-            letter-spacing: -0.01em;
-        }
-
-        /* ===== О СЕБЕ ===== */
-        .about-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 6rem;
-            align-items: center;
-        }
-
-        .about-image {
-            aspect-ratio: 3/4;
-            background: linear-gradient(135deg, #e8e4df 0%, #d4cbbf 100%);
-            border-radius: 4px;
-            position: relative;
+            width: 100vw;
+            height: 100vh;
             overflow: hidden;
-            display: flex;
-            align-items: center;
-            justify-content: center;
         }
 
-        .about-image::before {
-            content: '';
+        .slide {
             position: absolute;
             inset: 0;
-            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23c9a87c' fill-opacity='0.15'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
-        }
-
-        .about-image-text {
-            font-family: 'Playfair Display', serif;
-            font-style: italic;
-            font-size: 1.5rem;
-            color: rgba(255,255,255,0.9);
-            z-index: 1;
-            text-align: center;
-            padding: 2rem;
-        }
-
-        .about-text h3 {
-            font-family: 'Playfair Display', serif;
-            font-size: 1.8rem;
-            font-weight: 400;
-            margin-bottom: 1.5rem;
-            line-height: 1.3;
-        }
-
-        .about-text p {
-            color: var(--muted);
-            margin-bottom: 1.2rem;
-            font-weight: 300;
-            font-size: 1.05rem;
-        }
-
-        .skills {
             display: flex;
-            flex-wrap: wrap;
-            gap: 0.6rem;
-            margin-top: 2rem;
-        }
-
-        .skill-tag {
-            padding: 0.5rem 1.2rem;
-            border: 1px solid var(--border);
-            border-radius: 50px;
-            font-size: 0.85rem;
-            color: var(--muted);
-            transition: all 0.3s;
-        }
-
-        .skill-tag:hover {
-            border-color: var(--accent);
-            color: var(--accent);
-        }
-
-        /* ===== ПРОЕКТЫ ===== */
-        .projects-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 2rem;
-        }
-
-        .project-card {
-            position: relative;
-            overflow: hidden;
-            border-radius: 4px;
-            aspect-ratio: 4/3;
-            cursor: pointer;
-            background: var(--border);
-        }
-
-        .project-card:first-child {
-            grid-column: span 2;
-            aspect-ratio: 16/7;
-        }
-
-        .project-bg {
-            position: absolute;
-            inset: 0;
-            background-size: cover;
-            background-position: center;
-            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-
-        .project-card:hover .project-bg {
-            transform: scale(1.05);
-        }
-
-        .project-overlay {
-            position: absolute;
-            inset: 0;
-            background: linear-gradient(to top, rgba(26,26,26,0.85) 0%, transparent 60%);
-            display: flex;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.6s ease, visibility 0.6s;
+            padding: 6vh 8vw;
             flex-direction: column;
-            justify-content: flex-end;
-            padding: 2.5rem;
-            transition: opacity 0.3s;
-        }
-
-        .project-category {
-            font-size: 0.75rem;
-            text-transform: uppercase;
-            letter-spacing: 0.15em;
-            color: var(--accent);
-            margin-bottom: 0.5rem;
-            font-weight: 500;
-        }
-
-        .project-title {
-            font-family: 'Playfair Display', serif;
-            font-size: 1.6rem;
-            color: #fff;
-            font-weight: 400;
-        }
-
-        .project-arrow {
-            position: absolute;
-            top: 2rem;
-            right: 2rem;
-            width: 48px;
-            height: 48px;
-            border-radius: 50%;
-            border: 1px solid rgba(255,255,255,0.4);
-            display: flex;
-            align-items: center;
             justify-content: center;
-            opacity: 0;
-            transform: translate(-10px, 10px);
-            transition: all 0.4s;
         }
 
-        .project-card:hover .project-arrow {
+        .slide.active {
             opacity: 1;
-            transform: translate(0, 0);
+            visibility: visible;
+            z-index: 2;
         }
 
-        .project-arrow svg {
-            width: 18px;
-            height: 18px;
-            stroke: #fff;
+        /* Анимация элементов внутри слайда */
+        .slide.active .anim {
+            animation: slideUp 0.8s ease forwards;
+            opacity: 0;
         }
 
-        /* ===== КОНТАКТЫ ===== */
-        .contact {
-            background: var(--text);
-            color: var(--bg);
-            text-align: center;
-            padding: 8rem 4vw;
-        }
+        .slide.active .anim:nth-child(1) { animation-delay: 0.1s; }
+        .slide.active .anim:nth-child(2) { animation-delay: 0.25s; }
+        .slide.active .anim:nth-child(3) { animation-delay: 0.4s; }
+        .slide.active .anim:nth-child(4) { animation-delay: 0.55s; }
+        .slide.active .anim:nth-child(5) { animation-delay: 0.7s; }
 
-        .contact .section-title {
-            color: var(--bg);
-            margin-bottom: 2rem;
-        }
-
-        .contact-text {
-            max-width: 520px;
-            margin: 0 auto 3rem;
-            color: rgba(255,255,255,0.6);
-            font-weight: 300;
-            font-size: 1.1rem;
-        }
-
-        .contact-email {
-            display: inline-block;
-            font-family: 'Playfair Display', serif;
-            font-size: clamp(1.5rem, 4vw, 2.5rem);
-            color: var(--bg);
-            text-decoration: none;
-            border-bottom: 1px solid var(--accent);
-            padding-bottom: 0.3rem;
-            transition: color 0.3s;
-        }
-
-        .contact-email:hover {
-            color: var(--accent);
-        }
-
-        .socials {
-            display: flex;
-            justify-content: center;
-            gap: 2.5rem;
-            margin-top: 4rem;
-            list-style: none;
-        }
-
-        .socials a {
-            color: rgba(255,255,255,0.5);
-            text-decoration: none;
-            font-size: 0.8rem;
-            text-transform: uppercase;
-            letter-spacing: 0.15em;
-            transition: color 0.3s;
-        }
-
-        .socials a:hover {
-            color: var(--accent);
-        }
-
-        footer {
-            padding: 2rem 4vw;
-            text-align: center;
-            font-size: 0.8rem;
-            color: var(--muted);
-            border-top: 1px solid var(--border);
-        }
-
-        /* ===== АНИМАЦИИ ===== */
-        @keyframes fadeUp {
+        @keyframes slideUp {
             from {
                 opacity: 0;
                 transform: translateY(30px);
@@ -468,275 +81,723 @@ html
             }
         }
 
-        @keyframes pulse {
-            0%, 100% { opacity: 0.3; }
-            50% { opacity: 1; }
+        /* ===== ТИПОГРАФИКА ===== */
+        .slide-label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.25em;
+            color: var(--accent);
+            font-weight: 500;
+            margin-bottom: 2rem;
         }
 
-        .reveal {
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.5rem, 6.5vw, 6rem);
+            font-weight: 400;
+            line-height: 1.05;
+            letter-spacing: -0.02em;
+            margin-bottom: 2rem;
+        }
+
+        h1 em {
+            font-style: italic;
+            color: var(--accent);
+        }
+
+        h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2rem, 4.5vw, 4rem);
+            font-weight: 400;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+        }
+
+        .subtitle {
+            font-size: clamp(1rem, 1.4vw, 1.2rem);
+            color: var(--muted);
+            max-width: 600px;
+            font-weight: 300;
+            line-height: 1.7;
+        }
+
+        /* ===== СЛАЙД 1: ТИТУЛЬНЫЙ ===== */
+        .slide-title {
+            justify-content: center;
+            align-items: flex-start;
+            position: relative;
+        }
+
+        .slide-title::before {
+            content: '';
+            position: absolute;
+            right: -10vw;
+            top: -10vh;
+            width: 50vw;
+            height: 50vw;
+            max-width: 600px;
+            max-height: 600px;
+            border: 1px solid var(--light-border);
+            border-radius: 50%;
+            z-index: -1;
+        }
+
+        .slide-title::after {
+            content: 'PS';
+            position: absolute;
+            right: 8vw;
+            bottom: 12vh;
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(8rem, 20vw, 18rem);
+            color: var(--light-border);
+            font-weight: 600;
+            line-height: 1;
+            z-index: -1;
+            letter-spacing: -0.05em;
+        }
+
+        .title-year {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-size: 1rem;
+            color: var(--muted);
+            margin-bottom: 1.5rem;
+        }
+
+        /* ===== СЛАЙД 2: О СЕБЕ ===== */
+        .slide-about {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 6vw;
+            align-items: center;
+        }
+
+        .about-photo {
+            aspect-ratio: 3/4;
+            background: linear-gradient(135deg, #d4cbbf 0%, #b8a88f 100%);
+            border-radius: 2px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .about-photo::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none'%3E%3Cg fill='%23ffffff' fill-opacity='0.2'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+
+        .about-photo-text {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            color: #fff;
+            font-size: 1.3rem;
+            text-align: center;
+            padding: 2rem;
+            z-index: 1;
+        }
+
+        .about-content p {
+            color: var(--muted);
+            margin-bottom: 1.2rem;
+            font-weight: 300;
+            line-height: 1.7;
+            font-size: 1.05rem;
+        }
+
+        .skills-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+            margin-top: 2rem;
+        }
+
+        .skill-item {
+            padding: 0.4rem 1rem;
+            border: 1px solid var(--light-border);
+            border-radius: 50px;
+            font-size: 0.8rem;
+            color: var(--muted);
+            transition: all 0.3s;
+        }
+
+        .skill-item:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        /* ===== СЛАЙДЫ С ПРОЕКТАМИ ===== */
+        .slide-project {
+            padding: 0;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+        }
+
+        .project-visual {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .project-visual-bg {
+            position: absolute;
+            inset: 0;
+            transition: transform 0.8s ease;
+        }
+
+        .slide-project:hover .project-visual-bg {
+            transform: scale(1.03);
+        }
+
+        .project-number-big {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(6rem, 15vw, 14rem);
+            color: rgba(255,255,255,0.25);
+            font-weight: 600;
+            line-height: 1;
+            z-index: 1;
+        }
+
+        .project-info {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 8vh 6vw;
+            background: var(--bg);
+        }
+
+        .project-info h2 {
+            font-size: clamp(1.8rem, 3.5vw, 3rem);
+        }
+
+        .project-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin: 1.5rem 0;
+        }
+
+        .project-tag {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--accent);
+            border: 1px solid var(--accent);
+            padding: 0.3rem 0.8rem;
+            border-radius: 50px;
+        }
+
+        .project-desc {
+            color: var(--muted);
+            font-weight: 300;
+            line-height: 1.7;
+            font-size: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        /* ===== СЛАЙД КОНТАКТЫ ===== */
+        .slide-contact {
+            background: var(--dark);
+            color: var(--bg);
+            text-align: center;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .slide-contact h1 {
+            color: var(--bg);
+            margin-bottom: 2rem;
+        }
+
+        .contact-email {
+            display: inline-block;
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.5rem, 3.5vw, 2.8rem);
+            color: var(--bg);
+            text-decoration: none;
+            border-bottom: 1px solid var(--accent);
+            padding-bottom: 0.3rem;
+            margin: 1rem 0 3rem;
+            transition: color 0.3s;
+        }
+
+        .contact-email:hover {
+            color: var(--accent);
+        }
+
+        .contact-socials {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .contact-socials a {
+            color: rgba(255,255,255,0.5);
+            text-decoration: none;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            transition: color 0.3s;
+        }
+
+        .contact-socials a:hover {
+            color: var(--accent);
+        }
+
+        /* ===== НАВИГАЦИЯ ===== */
+        .nav-arrows {
+            position: fixed;
+            bottom: 3vh;
+            right: 3vw;
+            display: flex;
+            gap: 0.8rem;
+            z-index: 100;
+        }
+
+        .nav-btn {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            border: 1px solid var(--light-border);
+            background: rgba(245, 242, 237, 0.8);
+            backdrop-filter: blur(10px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .nav-btn:hover {
+            border-color: var(--accent);
+            background: var(--bg);
+        }
+
+        .nav-btn:disabled {
+            opacity: 0.3;
+            cursor: not-allowed;
+        }
+
+        .nav-btn svg {
+            width: 18px;
+            height: 18px;
+            stroke: var(--dark);
+        }
+
+        /* Индикатор слайдов */
+        .slide-counter {
+            position: fixed;
+            bottom: 3vh;
+            left: 3vw;
+            font-family: 'Playfair Display', serif;
+            font-size: 0.9rem;
+            color: var(--muted);
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .counter-current {
+            color: var(--dark);
+            font-size: 1.3rem;
+        }
+
+        .counter-line {
+            width: 30px;
+            height: 1px;
+            background: var(--muted);
+            margin: 0 0.3rem;
+        }
+
+        /* Прогресс-бар */
+        .progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 2px;
+            background: var(--accent);
+            z-index: 100;
+            transition: width 0.6s ease;
+        }
+
+        /* Подсказка на первом слайде */
+        .hint {
+            position: fixed;
+            bottom: 3vh;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            color: var(--muted);
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            transition: opacity 0.5s;
+        }
+
+        .hint.hidden {
             opacity: 0;
-            transform: translateY(40px);
-            transition: opacity 0.8s ease, transform 0.8s ease;
         }
 
-        .reveal.visible {
-            opacity: 1;
-            transform: translateY(0);
+        .hint-keys {
+            display: inline-flex;
+            gap: 0.3rem;
+        }
+
+        .hint-key {
+            border: 1px solid var(--light-border);
+            border-radius: 4px;
+            padding: 0.1rem 0.4rem;
+            font-size: 0.65rem;
         }
 
         /* ===== АДАПТИВ ===== */
         @media (max-width: 900px) {
-            .about-grid {
+            .slide-about {
                 grid-template-columns: 1fr;
-                gap: 3rem;
+                gap: 3vh;
+                overflow-y: auto;
+                padding-top: 4vh;
+                padding-bottom: 4vh;
             }
 
-            .about-image {
-                max-width: 400px;
-            }
-
-            .projects-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .project-card:first-child {
-                grid-column: span 1;
+            .about-photo {
+                max-width: 300px;
                 aspect-ratio: 4/3;
+                margin: 0 auto;
+            }
+
+            .slide-project {
+                grid-template-columns: 1fr;
+                grid-template-rows: 40vh auto;
+                overflow-y: auto;
+            }
+
+            .project-visual {
+                min-height: 40vh;
+            }
+
+            .project-info {
+                padding: 4vh 8vw 10vh;
+            }
+
+            .slide-title::after {
+                opacity: 0.5;
+            }
+
+            .slide-title::before {
+                display: none;
+            }
+
+            .nav-arrows {
+                bottom: 2vh;
+                right: 5vw;
+            }
+
+            .slide-counter {
+                bottom: 2vh;
+                left: 5vw;
+            }
+
+            .hint {
+                display: none;
             }
         }
 
         @media (max-width: 600px) {
-            nav {
-                padding: 1.2rem 5vw;
+            .slide {
+                padding: 8vh 7vw;
             }
 
-            .nav-links {
-                gap: 1.5rem;
+            .slide-project {
+                padding: 0;
             }
 
-            .nav-links a {
-                font-size: 0.75rem;
+            .project-info {
+                padding: 4vh 7vw 12vh;
             }
 
-            section {
-                padding: 5rem 5vw;
-            }
-
-            .hero {
-                padding: 0 5vw;
-            }
-
-            .hero-cta {
-                padding: 0.9rem 1.8rem;
-            }
-
-            .project-overlay {
-                padding: 1.5rem;
-            }
-
-            .project-title {
-                font-size: 1.2rem;
-            }
-
-            .scroll-hint {
-                left: 5vw;
+            .nav-btn {
+                width: 42px;
+                height: 42px;
             }
         }
     </style>
 </head>
 <body>
 
+    <!-- Прогресс-бар -->
+    <div class="progress-bar" id="progressBar"></div>
+
+    <div class="presentation">
+
+        <!-- ===== СЛАЙД 1: ТИТУЛЬНЫЙ ===== -->
+        <div class="slide slide-title active" data-slide="0">
+            <div class="title-year anim">Портфолио · 2025</div>
+            <p class="slide-label anim">Графический дизайнер</p>
+            <h1 class="anim">Полина<br><em>Шумилова</em></h1>
+            <p class="subtitle anim">Дизайн, который говорит за бренд. Айдентика, упаковка и визуальные коммуникации.</p>
+        </div>
+
+        <!-- ===== СЛАЙД 2: О СЕБЕ ===== -->
+        <div class="slide slide-about" data-slide="1">
+            <div class="about-photo anim">
+                <div class="about-photo-text">"Хороший дизайн — это когда всё на своём месте"</div>
+            </div>
+            <div class="about-content">
+                <p class="slide-label anim">01 — Обо мне</p>
+                <h2 class="anim">Привет! Я Полина</h2>
+                <p class="anim">Графический дизайнер с любовью к чистой типографике и осмысленным формам. Специализируюсь на создании фирменного стиля, упаковки и полиграфии.</p>
+                <p class="anim">Мой подход — исследование бренда, поиск его уникального характера и перевод этого характера на язык визуальных образов.</p>
+                <div class="skills-list anim">
+                    <span class="skill-item">Айдентика</span>
+                    <span class="skill-item">Упаковка</span>
+                    <span class="skill-item">Типографика</span>
+                    <span class="skill-item">Полиграфия</span>
+                    <span class="skill-item">Digital</span>
+                    <span class="skill-item">Иллюстрация</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== СЛАЙД 3: ПРОЕКТ 1 ===== -->
+        <div class="slide slide-project" data-slide="2">
+            <div class="project-visual">
+                <div class="project-visual-bg" style="background: linear-gradient(135deg, #2c3e50, #4a6274);"></div>
+                <div class="project-number-big">01</div>
+            </div>
+            <div class="project-info">
+                <p class="slide-label anim">Айдентика</p>
+                <h2 class="anim">VERBENA</h2>
+                <div class="project-tags anim">
+                    <span class="project-tag">Логотип</span>
+                    <span class="project-tag">Фирменный стиль</span>
+                    <span class="project-tag">Носители</span>
+                </div>
+                <p class="project-desc anim">Фирменный стиль цветочной студии. Задача — передать естественность и авторский подход. Решение: рукописная графика, натуральная палитра и воздушная типографика.</p>
+            </div>
+        </div>
+
+        <!-- ===== СЛАЙД 4: ПРОЕКТ 2 ===== -->
+        <div class="slide slide-project" data-slide="3">
+            <div class="project-visual">
+                <div class="project-visual-bg" style="background: linear-gradient(135deg, #d4a574, #b8845a);"></div>
+                <div class="project-number-big">02</div>
+            </div>
+            <div class="project-info">
+                <p class="slide-label anim">Упаковка</p>
+                <h2 class="anim">SOL</h2>
+                <div class="project-tags anim">
+                    <span class="project-tag">Упаковка</span>
+                    <span class="project-tag">Этикетка</span>
+                    <span class="project-tag">3D-визуализация</span>
+                </div>
+                <p class="project-desc anim">Косметика на основе морской соли. Минималистичная упаковка с акцентом на тактильность: матовые поверхности, тиснение и сдержанная цветовая гамма.</p>
+            </div>
+        </div>
+
+        <!-- ===== СЛАЙД 5: ПРОЕКТ 3 ===== -->
+        <div class="slide slide-project" data-slide="4">
+            <div class="project-visual">
+                <div class="project-visual-bg" style="background: linear-gradient(135deg, #6b7b8d, #8fa3b8);"></div>
+                <div class="project-number-big">03</div>
+            </div>
+            <div class="project-info">
+                <p class="slide-label anim">Digital</p>
+                <h2 class="anim">Галерея «Форма»</h2>
+                <div class="project-tags anim">
+                    <span class="project-tag">Сайт</span>
+                    <span class="project-tag">Соцсети</span>
+                    <span class="project-tag">Афиши</span>
+                </div>
+                <p class="project-desc anim">Визуальная система для галереи современного искусства. Строгая сетка, крупная типографика и гибкая система шаблонов для анонсов выставок.</p>
+            </div>
+        </div>
+
+        <!-- ===== СЛАЙД 6: ПРОЕКТ 4 ===== -->
+        <div class="slide slide-project" data-slide="5">
+            <div class="project-visual">
+                <div class="project-visual-bg" style="background: linear-gradient(135deg, #8b6f5c, #a8896f);"></div>
+                <div class="project-number-big">04</div>
+            </div>
+            <div class="project-info">
+                <p class="slide-label anim">Полиграфия</p>
+                <h2 class="anim">Litera</h2>
+                <div class="project-tags anim">
+                    <span class="project-tag">Обложки</span>
+                    <span class="project-tag">Вёрстка</span>
+                    <span class="project-tag">Серия</span>
+                </div>
+                <p class="project-desc anim">Серия книжных обложек для независимого издательства. Единая модульная сетка, экспериментальная типографика и ограниченная палитра.</p>
+            </div>
+        </div>
+
+        <!-- ===== СЛАЙД 7: КОНТАКТЫ ===== -->
+        <div class="slide slide-contact" data-slide="6">
+            <p class="slide-label anim">Давайте работать</p>
+            <h1 class="anim">Обсудим<br>ваш <em>проект</em>?</h1>
+            <p class="subtitle anim" style="color: rgba(255,255,255,0.6); margin-bottom: 1rem;">Открыта к новым проектам и коллаборациям</p>
+            <a href="mailto:polina.shumilova@design.ru" class="contact-email anim">polina.shumilova@design.ru</a>
+            <ul class="contact-socials anim">
+                <li><a href="#" target="_blank">Behance</a></li>
+                <li><a href="#" target="_blank">Dribbble</a></li>
+                <li><a href="#" target="_blank">Instagram</a></li>
+                <li><a href="#" target="_blank">Telegram</a></li>
+            </ul>
+        </div>
+
+    </div>
+
     <!-- Навигация -->
-    <nav id="nav">
-        <a href="#" class="logo">П<span>.</span>Ш</a>
-        <ul class="nav-links">
-            <li><a href="#about">Обо мне</a></li>
-            <li><a href="#projects">Работы</a></li>
-            <li><a href="#contact">Контакты</a></li>
-        </ul>
-    </nav>
+    <div class="slide-counter">
+        <span class="counter-current" id="counterCurrent">01</span>
+        <span class="counter-line"></span>
+        <span id="counterTotal">07</span>
+    </div>
 
-    <!-- Hero -->
-    <section class="hero">
-        <div class="hero-content">
-            <p class="hero-subtitle">Графический дизайнер & визуальный storyteller</p>
-            <h1>Полина Шумилова — дизайн, который <em>говорит</em> за бренд</h1>
-            <p class="hero-description">
-                Создаю айдентику, упаковку и digital-графику для брендов, 
-                которым важно быть узнаваемыми. Помогаю превратить идею 
-                в цельный визуальный язык — от логотипа до последней детали.
-            </p>
-            <a href="#contact" class="hero-cta">
-                Обсудить проект
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <path d="M5 12h14M12 5l7 7-7 7"/>
-                </svg>
-            </a>
-        </div>
-        <div class="scroll-hint">
-            <span class="scroll-line"></span>
-            <span>Листайте вниз</span>
-        </div>
-    </section>
+    <div class="nav-arrows">
+        <button class="nav-btn" id="prevBtn" aria-label="Назад">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2">
+                <path d="M19 12H5M12 19l-7-7 7-7"/>
+            </svg>
+        </button>
+        <button class="nav-btn" id="nextBtn" aria-label="Вперёд">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2">
+                <path d="M5 12h14M12 5l7 7-7 7"/>
+            </svg>
+        </button>
+    </div>
 
-    <!-- О себе -->
-    <section id="about">
-        <div class="section-header reveal">
-            <span class="section-number">01</span>
-            <h2 class="section-title">Обо мне</h2>
-        </div>
-        <div class="about-grid">
-            <div class="about-image reveal">
-                <div class="about-image-text">"Хороший дизайн — это когда всё на своём месте"</div>
-            </div>
-            <div class="about-text reveal">
-                <h3>Привет! Я Полина — графический дизайнер с любовью к чистой типографике и осмысленным формам</h3>
-                <p>
-                    Специализируюсь на создании фирменного стиля, упаковки и 
-                    полиграфии. Мой подход — это исследование бренда, поиск 
-                    его уникального характера и перевод этого характера на 
-                    язык визуальных образов.
-                </p>
-                <p>
-                    В работе ценю баланс между эстетикой и функциональностью. 
-                    Верю, что дизайн должен не только восхищать, но и решать 
-                    задачи бизнеса. Работаю с проектами в сфере культуры, 
-                    малого бизнеса и авторских брендов.
-                </p>
-                <div class="skills">
-                    <span class="skill-tag">Айдентика</span>
-                    <span class="skill-tag">Упаковка</span>
-                    <span class="skill-tag">Типографика</span>
-                    <span class="skill-tag">Полиграфия</span>
-                    <span class="skill-tag">Digital-графика</span>
-                    <span class="skill-tag">Иллюстрация</span>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Проекты -->
-    <section id="projects">
-        <div class="section-header reveal">
-            <span class="section-number">02</span>
-            <h2 class="section-title">Избранные работы</h2>
-        </div>
-        <div class="projects-grid">
-            <div class="project-card reveal" data-project="1">
-                <div class="project-bg" style="background: linear-gradient(135deg, #2c3e50, #4a6274);"></div>
-                <div class="project-arrow">
-                    <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5">
-                        <path d="M7 17L17 7M17 7H8M17 7v9"/>
-                    </svg>
-                </div>
-                <div class="project-overlay">
-                    <span class="project-category">Айдентика</span>
-                    <h3 class="project-title">VERBENA — фирменный стиль цветочной студии</h3>
-                </div>
-            </div>
-
-            <div class="project-card reveal" data-project="2">
-                <div class="project-bg" style="background: linear-gradient(135deg, #d4a574, #b8845a);"></div>
-                <div class="project-arrow">
-                    <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5">
-                        <path d="M7 17L17 7M17 7H8M17 7v9"/>
-                    </svg>
-                </div>
-                <div class="project-overlay">
-                    <span class="project-category">Упаковка</span>
-                    <h3 class="project-title">SOL — косметика на основе морской соли</h3>
-                </div>
-            </div>
-
-            <div class="project-card reveal" data-project="3">
-                <div class="project-bg" style="background: linear-gradient(135deg, #6b7b8d, #8fa3b8);"></div>
-                <div class="project-arrow">
-                    <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5">
-                        <path d="M7 17L17 7M17 7H8M17 7v9"/>
-                    </svg>
-                </div>
-                <div class="project-overlay">
-                    <span class="project-category">Digital</span>
-                    <h3 class="project-title">Галерея «Форма» — сайт и соцсети</h3>
-                </div>
-            </div>
-
-            <div class="project-card reveal" data-project="4">
-                <div class="project-bg" style="background: linear-gradient(135deg, #8b6f5c, #a8896f);"></div>
-                <div class="project-arrow">
-                    <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5">
-                        <path d="M7 17L17 7M17 7H8M17 7v9"/>
-                    </svg>
-                </div>
-                <div class="project-overlay">
-                    <span class="project-category">Полиграфия</span>
-                    <h3 class="project-title">Litera — серия книжных обложек</h3>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Контакты -->
-    <section id="contact" class="contact">
-        <div class="section-header reveal" style="justify-content: center;">
-            <span class="section-number">03</span>
-            <h2 class="section-title">Давайте работать</h2>
-        </div>
-        <p class="contact-text reveal">
-            Открыта к новым проектам и интересным коллаборациям. 
-            Расскажите о своей идее — помогу найти для неё точную визуальную форму.
-        </p>
-        <a href="mailto:polina.shumilova@design.ru" class="contact-email reveal">polina.shumilova@design.ru</a>
-        <ul class="socials reveal">
-            <li><a href="#" target="_blank">Behance</a></li>
-            <li><a href="#" target="_blank">Dribbble</a></li>
-            <li><a href="#" target="_blank">Instagram</a></li>
-            <li><a href="#" target="_blank">Telegram</a></li>
-        </ul>
-    </section>
-
-    <footer>
-        © 2025 Полина Шумилова. Графический дизайн и визуальные коммуникации.
-    </footer>
+    <div class="hint" id="hint">
+        <span class="hint-keys">
+            <span class="hint-key">←</span>
+            <span class="hint-key">→</span>
+        </span>
+        <span>или колёсико мыши</span>
+    </div>
 
     <script>
-        // Навигация: изменение при скролле
-        const nav = document.getElementById('nav');
-        window.addEventListener('scroll', () => {
-            nav.classList.toggle('scrolled', window.scrollY > 50);
-        });
+        const slides = document.querySelectorAll('.slide');
+        const totalSlides = slides.length;
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        const counterCurrent = document.getElementById('counterCurrent');
+        const counterTotal = document.getElementById('counterTotal');
+        const progressBar = document.getElementById('progressBar');
+        const hint = document.getElementById('hint');
 
-        // Плавный скролл по ссылкам
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function(e) {
+        let currentSlide = 0;
+        let isAnimating = false;
+        let touchStartY = 0;
+        let touchStartX = 0;
+
+        counterTotal.textContent = String(totalSlides).padStart(2, '0');
+
+        function goToSlide(index) {
+            if (isAnimating || index < 0 || index >= totalSlides) return;
+
+            isAnimating = true;
+            slides[currentSlide].classList.remove('active');
+            currentSlide = index;
+            slides[currentSlide].classList.add('active');
+
+            // Обновляем счётчик
+            counterCurrent.textContent = String(currentSlide + 1).padStart(2, '0');
+
+            // Обновляем прогресс-бар
+            progressBar.style.width = ((currentSlide + 1) / totalSlides * 100) + '%';
+
+            // Кнопки
+            prevBtn.disabled = currentSlide === 0;
+            nextBtn.disabled = currentSlide === totalSlides - 1;
+
+            // Скрываем подсказку после первого перехода
+            if (currentSlide > 0) hint.classList.add('hidden');
+
+            setTimeout(() => {
+                isAnimating = false;
+            }, 600);
+        }
+
+        function nextSlide() {
+            goToSlide(currentSlide + 1);
+        }
+
+        function prevSlide() {
+            goToSlide(currentSlide - 1);
+        }
+
+        // Кнопки
+        nextBtn.addEventListener('click', nextSlide);
+        prevBtn.addEventListener('click', prevSlide);
+
+        // Клавиатура
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === ' ') {
                 e.preventDefault();
-                const target = document.querySelector(this.getAttribute('href'));
-                if (target) {
-                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                }
-            });
+                nextSlide();
+            } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+                e.preventDefault();
+                prevSlide();
+            } else if (e.key === 'Home') {
+                goToSlide(0);
+            } else if (e.key === 'End') {
+                goToSlide(totalSlides - 1);
+            }
         });
 
-        // Анимация появления при скролле
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('visible');
-                }
-            });
-        }, { threshold: 0.1 });
+        // Колёсико мыши (с защитой от слишком частых срабатываний)
+        let wheelTimeout = false;
+        document.addEventListener('wheel', (e) => {
+            if (wheelTimeout) return;
+            wheelTimeout = true;
+            setTimeout(() => { wheelTimeout = false; }, 700);
 
-        document.querySelectorAll('.reveal').forEach(el => {
-            observer.observe(el);
-        });
+            if (e.deltaY > 0) {
+                nextSlide();
+            } else {
+                prevSlide();
+            }
+        }, { passive: true });
 
-        // Клик по карточкам проектов
-        document.querySelectorAll('.project-card').forEach(card => {
-            card.addEventListener('click', () => {
-                const title = card.querySelector('.project-title').textContent;
-                alert('Проект: ' + title + '\n\nЗдесь может открываться подробная страница кейса.');
-            });
-        });
+        // Свайпы для мобильных
+        document.addEventListener('touchstart', (e) => {
+            touchStartY = e.changedTouches[0].screenY;
+            touchStartX = e.changedTouches[0].screenX;
+        }, { passive: true });
+
+        document.addEventListener('touchend', (e) => {
+            const touchEndY = e.changedTouches[0].screenY;
+            const touchEndX = e.changedTouches[0].screenX;
+            const diffY = touchStartY - touchEndY;
+            const diffX = touchStartX - touchEndX;
+
+            // Вертикальный свайп (приоритет)
+            if (Math.abs(diffY) > Math.abs(diffX) && Math.abs(diffY) > 50) {
+                if (diffY > 0) nextSlide();
+                else prevSlide();
+            }
+            // Горизонтальный свайп
+            else if (Math.abs(diffX) > 50) {
+                if (diffX > 0) nextSlide();
+                else prevSlide();
+            }
+        }, { passive: true });
+
+        // Инициализация
+        prevBtn.disabled = true;
+        progressBar.style.width = (1 / totalSlides * 100) + '%';
     </script>
 
 </body>
