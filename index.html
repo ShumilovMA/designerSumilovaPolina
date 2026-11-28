@@ -1142,7 +1142,6 @@
 
         document.addEventListener('keydown', (e) => {
             if (e.key === 'Escape') { closeMenu(); return; }
-            // Не переключаем слайд, если фокус внутри карусели и нажата стрелка
             if (e.target.closest && e.target.closest('.carousel')) return;
             if (e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === ' ') {
                 e.preventDefault();
@@ -1194,7 +1193,7 @@
         progressBar.style.width = (1 / totalSlides * 100) + '%';
         menuItems[0].classList.add('active');
 
-        /* ===== КАРУСЕЛИ ВНУТРИ СЛАЙДА РАБОТ ===== */
+        /* ===== КАРУСЕЛИ С ЗАЦИКЛИВАНИЕМ ===== */
         document.querySelectorAll('[data-carousel]').forEach(carousel => {
             const track = carousel.querySelector('.carousel-track');
             const slideEls = carousel.querySelectorAll('.carousel-slide');
@@ -1217,16 +1216,18 @@
             function update() {
                 track.style.transform = `translateX(-${index * 100}%)`;
                 dots.forEach((d, i) => d.classList.toggle('active', i === index));
-                prevBtn.disabled = index === 0;
-                nextBtn.disabled = index === total - 1;
+                // Стрелки больше не блокируются — зацикливание
             }
 
             function goTo(i) {
-                if (i < 0 || i >= total) return;
+                // Зацикливаем индекс
+                if (i < 0) i = total - 1;
+                if (i >= total) i = 0;
                 index = i;
                 update();
             }
 
+            // Зацикленные стрелки
             prevBtn.addEventListener('click', (e) => {
                 e.stopPropagation();
                 goTo(index - 1);
@@ -1236,7 +1237,7 @@
                 goTo(index + 1);
             });
 
-            // Свайп внутри карусели
+            // Свайп внутри карусели (тоже зацикленный)
             let csX = 0, csY = 0;
             carousel.addEventListener('touchstart', (e) => {
                 csX = e.changedTouches[0].screenX;
