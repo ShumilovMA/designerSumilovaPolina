@@ -25,7 +25,6 @@
             --safe-top: env(safe-area-inset-top, 0px);
             --safe-bottom: env(safe-area-inset-bottom, 0px);
 
-            /* ЕДИНАЯ СЕТКА ДЛЯ ВСЕХ СЛАЙДОВ */
             --slide-pad-top: calc(5vh + var(--safe-top));
             --slide-pad-bottom: 11vh;
             --slide-pad-x: 6vw;
@@ -50,7 +49,6 @@
             overflow: hidden;
         }
 
-        /* ===== ЕДИНАЯ БАЗА ДЛЯ ВСЕХ СЛАЙДОВ ===== */
         .slide {
             position: absolute;
             inset: 0;
@@ -64,14 +62,11 @@
             overflow-y: auto;
             overflow-x: hidden;
             -webkit-overflow-scrolling: touch;
-            /* Скрываем ползунок, но оставляем прокрутку */
-            scrollbar-width: none;        /* Firefox */
-            -ms-overflow-style: none;     /* IE/Edge */
+            scrollbar-width: none;
+            -ms-overflow-style: none;
         }
 
-        .slide::-webkit-scrollbar {
-            display: none;                /* Chrome, Safari, Edge */
-        }
+        .slide::-webkit-scrollbar { display: none; }
 
         .slide.active {
             opacity: 1;
@@ -95,7 +90,6 @@
             to { opacity: 1; transform: translateY(0); }
         }
 
-        /* ===== ТИПОГРАФИКА ===== */
         .slide-label {
             font-size: 0.7rem;
             text-transform: uppercase;
@@ -132,7 +126,6 @@
             line-height: 1.55;
         }
 
-        /* ===== СЛАЙД 1: ТИТУЛЬНЫЙ ===== */
         .slide-title {
             justify-content: center;
             align-items: flex-start;
@@ -176,7 +169,6 @@
             margin-bottom: 0.8rem;
         }
 
-        /* ===== СЛАЙД 2: О СЕБЕ ===== */
         .slide-about {
             display: grid;
             grid-template-columns: 1fr;
@@ -242,7 +234,6 @@
             transition: all 0.3s;
         }
 
-        /* ===== СЛАЙДЫ С ПРОЕКТАМИ ===== */
         .slide-project {
             display: flex;
             flex-direction: column;
@@ -314,7 +305,6 @@
             font-size: 0.85rem;
         }
 
-        /* ===== СЛАЙД КОНТАКТЫ ===== */
         .slide-contact {
             background: var(--dark);
             color: var(--bg);
@@ -364,36 +354,6 @@
         }
 
         .contact-socials a:active { color: var(--accent); }
-
-        /* ===== НАВИГАЦИЯ: СТРЕЛКИ ===== */
-        .nav-arrows {
-            position: fixed;
-            bottom: calc(2vh + var(--safe-bottom));
-            right: 4vw;
-            display: flex;
-            gap: 0.6rem;
-            z-index: 100;
-        }
-
-        .nav-btn {
-            width: 44px;
-            height: 44px;
-            border-radius: 50%;
-            border: 1px solid var(--light-border);
-            background: rgba(245, 242, 237, 0.9);
-            backdrop-filter: blur(10px);
-            -webkit-backdrop-filter: blur(10px);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            transition: all 0.2s;
-            touch-action: manipulation;
-        }
-
-        .nav-btn:active { transform: scale(0.92); border-color: var(--accent); }
-        .nav-btn:disabled { opacity: 0.3; }
-        .nav-btn svg { width: 18px; height: 18px; stroke: var(--dark); }
 
         /* ===== НАВИГАЦИЯ: ТОЧКИ ===== */
         .nav-dots {
@@ -592,7 +552,6 @@
             width: 0;
         }
 
-        /* ===== ПЛАНШЕТЫ ===== */
         @media (min-width: 700px) {
             :root {
                 --slide-pad-top: calc(6vh + var(--safe-top));
@@ -644,7 +603,6 @@
             .subtitle { font-size: clamp(0.95rem, 3vw, 1.1rem); }
         }
 
-        /* ===== ДЕСКТОП ===== */
         @media (min-width: 1000px) {
             :root {
                 --slide-pad-top: calc(6vh + var(--safe-top));
@@ -661,7 +619,6 @@
             .menu-panel { max-width: 380px; padding: 8vh 3vw; }
 
             .menu-toggle { top: 3vh; right: 3vw; width: 46px; height: 46px; }
-            .nav-arrows { bottom: 3vh; right: 3vw; }
             .nav-dots { bottom: 3vh; }
             .slide-counter { bottom: 3vh; left: 3vw; }
 
@@ -694,7 +651,6 @@
             .nav-dot:hover::before { transform: scale(1.2); border-color: var(--accent); }
         }
 
-        /* ===== ЛАНДШАФТ НА ТЕЛЕФОНЕ ===== */
         @media (max-height: 500px) and (orientation: landscape) {
             :root {
                 --slide-pad-top: calc(3vh + var(--safe-top));
@@ -728,11 +684,11 @@
 
             .project-info { justify-content: center; }
 
-            .nav-arrows, .nav-dots, .slide-counter {
+            .nav-dots, .slide-counter {
                 bottom: calc(1vh + var(--safe-bottom));
             }
 
-            .nav-btn, .menu-toggle { width: 40px; height: 40px; }
+            .menu-toggle { width: 40px; height: 40px; }
 
             .menu-panel { padding-top: 4vh; }
             .menu-title { margin-bottom: 0.8rem; }
@@ -894,24 +850,9 @@
         <button class="nav-dot" data-goto="6" data-name="Контакты" aria-label="Слайд 7"></button>
     </div>
 
-    <div class="nav-arrows">
-        <button class="nav-btn" id="prevBtn" aria-label="Назад">
-            <svg viewBox="0 0 24 24" fill="none" stroke-width="2">
-                <path d="M19 12H5M12 19l-7-7 7-7"/>
-            </svg>
-        </button>
-        <button class="nav-btn" id="nextBtn" aria-label="Вперёд">
-            <svg viewBox="0 0 24 24" fill="none" stroke-width="2">
-                <path d="M5 12h14M12 5l7 7-7 7"/>
-            </svg>
-        </button>
-    </div>
-
     <script>
         const slides = document.querySelectorAll('.slide');
         const totalSlides = slides.length;
-        const prevBtn = document.getElementById('prevBtn');
-        const nextBtn = document.getElementById('nextBtn');
         const counterCurrent = document.getElementById('counterCurrent');
         const counterTotal = document.getElementById('counterTotal');
         const progressBar = document.getElementById('progressBar');
@@ -939,9 +880,6 @@
             counterCurrent.textContent = String(currentSlide + 1).padStart(2, '0');
             progressBar.style.width = ((currentSlide + 1) / totalSlides * 100) + '%';
 
-            prevBtn.disabled = currentSlide === 0;
-            nextBtn.disabled = currentSlide === totalSlides - 1;
-
             navDots.forEach((dot, i) => dot.classList.toggle('active', i === currentSlide));
             menuItems.forEach((item, i) => item.classList.toggle('active', i === currentSlide));
 
@@ -950,9 +888,6 @@
 
         function nextSlide() { goToSlide(currentSlide + 1); }
         function prevSlide() { goToSlide(currentSlide - 1); }
-
-        nextBtn.addEventListener('click', nextSlide);
-        prevBtn.addEventListener('click', prevSlide);
 
         navDots.forEach(dot => {
             dot.addEventListener('click', () => {
@@ -1040,7 +975,6 @@
             }
         }, { passive: true });
 
-        prevBtn.disabled = true;
         progressBar.style.width = (1 / totalSlides * 100) + '%';
         menuItems[0].classList.add('active');
     </script>
