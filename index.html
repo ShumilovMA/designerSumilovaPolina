@@ -26,8 +26,8 @@
             --safe-bottom: env(safe-area-inset-bottom, 0px);
 
             /* ЕДИНАЯ СЕТКА ДЛЯ ВСЕХ СЛАЙДОВ */
-            --slide-pad-top: calc(6vh + var(--safe-top));
-            --slide-pad-bottom: 12vh;
+            --slide-pad-top: calc(5vh + var(--safe-top));
+            --slide-pad-bottom: 11vh;
             --slide-pad-x: 6vw;
         }
 
@@ -62,7 +62,15 @@
             flex-direction: column;
             justify-content: center;
             overflow-y: auto;
+            overflow-x: hidden;
             -webkit-overflow-scrolling: touch;
+            /* Скрываем ползунок, но оставляем прокрутку */
+            scrollbar-width: none;        /* Firefox */
+            -ms-overflow-style: none;     /* IE/Edge */
+        }
+
+        .slide::-webkit-scrollbar {
+            display: none;                /* Chrome, Safari, Edge */
         }
 
         .slide.active {
@@ -94,34 +102,34 @@
             letter-spacing: 0.22em;
             color: var(--accent);
             font-weight: 500;
-            margin-bottom: 1.5rem;
+            margin-bottom: 1.2rem;
         }
 
         h1 {
             font-family: 'Playfair Display', serif;
-            font-size: clamp(2.2rem, 10vw, 5rem);
+            font-size: clamp(2rem, 9vw, 5rem);
             font-weight: 400;
             line-height: 1.05;
             letter-spacing: -0.02em;
-            margin-bottom: 1.5rem;
+            margin-bottom: 1.2rem;
         }
 
         h1 em { font-style: italic; color: var(--accent); }
 
         h2 {
             font-family: 'Playfair Display', serif;
-            font-size: clamp(1.6rem, 7vw, 3rem);
+            font-size: clamp(1.5rem, 6.5vw, 3rem);
             font-weight: 400;
             line-height: 1.15;
-            margin-bottom: 1rem;
+            margin-bottom: 0.9rem;
         }
 
         .subtitle {
-            font-size: clamp(0.9rem, 3.8vw, 1.1rem);
+            font-size: clamp(0.85rem, 3.6vw, 1.1rem);
             color: var(--muted);
             max-width: 600px;
             font-weight: 300;
-            line-height: 1.6;
+            line-height: 1.55;
         }
 
         /* ===== СЛАЙД 1: ТИТУЛЬНЫЙ ===== */
@@ -149,9 +157,9 @@
             content: 'PS';
             position: absolute;
             right: 4vw;
-            bottom: 15vh;
+            bottom: 14vh;
             font-family: 'Playfair Display', serif;
-            font-size: clamp(6rem, 30vw, 16rem);
+            font-size: clamp(5rem, 28vw, 16rem);
             color: var(--light-border);
             font-weight: 600;
             line-height: 1;
@@ -163,23 +171,23 @@
         .title-year {
             font-family: 'Playfair Display', serif;
             font-style: italic;
-            font-size: 0.85rem;
+            font-size: 0.8rem;
             color: var(--muted);
-            margin-bottom: 1rem;
+            margin-bottom: 0.8rem;
         }
 
         /* ===== СЛАЙД 2: О СЕБЕ ===== */
         .slide-about {
             display: grid;
             grid-template-columns: 1fr;
-            gap: 1.5rem;
+            gap: 1.2rem;
             align-items: center;
             justify-content: center;
         }
 
         .about-photo {
             aspect-ratio: 4/3;
-            max-width: 280px;
+            max-width: 240px;
             width: 100%;
             margin: 0 auto;
             background: linear-gradient(135deg, #d4cbbf 0%, #b8a88f 100%);
@@ -203,42 +211,38 @@
             font-family: 'Playfair Display', serif;
             font-style: italic;
             color: #fff;
-            font-size: 0.95rem;
+            font-size: 0.85rem;
             text-align: center;
-            padding: 1.5rem;
+            padding: 1.2rem;
             z-index: 1;
             line-height: 1.4;
         }
 
         .about-content p {
             color: var(--muted);
-            margin-bottom: 0.8rem;
+            margin-bottom: 0.7rem;
             font-weight: 300;
-            line-height: 1.55;
-            font-size: 0.9rem;
+            line-height: 1.5;
+            font-size: 0.85rem;
         }
 
         .skills-list {
             display: flex;
             flex-wrap: wrap;
             gap: 0.4rem;
-            margin-top: 1rem;
+            margin-top: 0.8rem;
         }
 
         .skill-item {
-            padding: 0.35rem 0.8rem;
+            padding: 0.3rem 0.7rem;
             border: 1px solid var(--light-border);
             border-radius: 50px;
-            font-size: 0.7rem;
+            font-size: 0.65rem;
             color: var(--muted);
             transition: all 0.3s;
         }
 
-        /* ===== СЛАЙДЫ С ПРОЕКТАМИ =====
-           Используют ту же сетку, что и остальные:
-           padding сверху/снизу/по бокам одинаковый.
-           Картинка занимает всю доступную область,
-           текст выровнен по общей сетке. */
+        /* ===== СЛАЙДЫ С ПРОЕКТАМИ ===== */
         .slide-project {
             display: flex;
             flex-direction: column;
@@ -255,7 +259,7 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            margin-bottom: 1.5rem;
+            margin-bottom: 1.2rem;
         }
 
         .project-visual-bg {
@@ -266,7 +270,7 @@
 
         .project-number-big {
             font-family: 'Playfair Display', serif;
-            font-size: clamp(4rem, 22vw, 10rem);
+            font-size: clamp(3.5rem, 20vw, 10rem);
             color: rgba(255,255,255,0.25);
             font-weight: 600;
             line-height: 1;
@@ -282,32 +286,32 @@
         }
 
         .project-info h2 {
-            font-size: clamp(1.6rem, 6.5vw, 2.2rem);
-            margin-bottom: 0.8rem;
+            font-size: clamp(1.4rem, 6vw, 2.2rem);
+            margin-bottom: 0.7rem;
         }
 
         .project-tags {
             display: flex;
             flex-wrap: wrap;
             gap: 0.4rem;
-            margin: 0.8rem 0 1rem;
+            margin: 0.6rem 0 0.8rem;
         }
 
         .project-tag {
-            font-size: 0.65rem;
+            font-size: 0.6rem;
             text-transform: uppercase;
             letter-spacing: 0.08em;
             color: var(--accent);
             border: 1px solid var(--accent);
-            padding: 0.25rem 0.65rem;
+            padding: 0.22rem 0.6rem;
             border-radius: 50px;
         }
 
         .project-desc {
             color: var(--muted);
             font-weight: 300;
-            line-height: 1.55;
-            font-size: 0.9rem;
+            line-height: 1.5;
+            font-size: 0.85rem;
         }
 
         /* ===== СЛАЙД КОНТАКТЫ ===== */
@@ -321,19 +325,19 @@
 
         .slide-contact h1 {
             color: var(--bg);
-            margin-bottom: 1.2rem;
-            font-size: clamp(2rem, 9vw, 3.5rem);
+            margin-bottom: 1rem;
+            font-size: clamp(1.8rem, 8vw, 3.5rem);
         }
 
         .contact-email {
             display: inline-block;
             font-family: 'Playfair Display', serif;
-            font-size: clamp(1rem, 5vw, 1.8rem);
+            font-size: clamp(0.95rem, 4.5vw, 1.8rem);
             color: var(--bg);
             text-decoration: none;
             border-bottom: 1px solid var(--accent);
             padding-bottom: 0.2rem;
-            margin: 0.8rem 0 2rem;
+            margin: 0.7rem 0 1.8rem;
             transition: color 0.3s;
             word-break: break-all;
         }
@@ -342,7 +346,7 @@
 
         .contact-socials {
             display: flex;
-            gap: 1rem 1.5rem;
+            gap: 0.8rem 1.3rem;
             list-style: none;
             margin-top: 1rem;
             flex-wrap: wrap;
@@ -352,7 +356,7 @@
         .contact-socials a {
             color: rgba(255,255,255,0.55);
             text-decoration: none;
-            font-size: 0.7rem;
+            font-size: 0.65rem;
             text-transform: uppercase;
             letter-spacing: 0.12em;
             transition: color 0.3s;
@@ -372,8 +376,8 @@
         }
 
         .nav-btn {
-            width: 46px;
-            height: 46px;
+            width: 44px;
+            height: 44px;
             border-radius: 50%;
             border: 1px solid var(--light-border);
             background: rgba(245, 242, 237, 0.9);
@@ -398,9 +402,9 @@
             left: 50%;
             transform: translateX(-50%);
             display: flex;
-            gap: 0.6rem;
+            gap: 0.5rem;
             z-index: 100;
-            padding: 0.5rem 0.9rem;
+            padding: 0.45rem 0.8rem;
             border-radius: 50px;
             background: rgba(245, 242, 237, 0.85);
             backdrop-filter: blur(10px);
@@ -409,8 +413,8 @@
         }
 
         .nav-dot {
-            width: 22px;
-            height: 22px;
+            width: 20px;
+            height: 20px;
             border-radius: 50%;
             border: none;
             background: transparent;
@@ -425,8 +429,8 @@
 
         .nav-dot::before {
             content: '';
-            width: 8px;
-            height: 8px;
+            width: 7px;
+            height: 7px;
             border-radius: 50%;
             border: 1px solid var(--muted);
             background: transparent;
@@ -444,8 +448,8 @@
             position: fixed;
             top: calc(2vh + var(--safe-top));
             right: 4vw;
-            width: 46px;
-            height: 46px;
+            width: 44px;
+            height: 44px;
             border-radius: 50%;
             border: 1px solid var(--light-border);
             background: rgba(245, 242, 237, 0.9);
@@ -495,7 +499,10 @@
             flex-direction: column;
             overflow-y: auto;
             -webkit-overflow-scrolling: touch;
+            scrollbar-width: none;
         }
+
+        .menu-panel::-webkit-scrollbar { display: none; }
 
         .menu-panel.open { transform: translateX(0); }
 
@@ -571,8 +578,8 @@
             gap: 0.4rem;
         }
 
-        .counter-current { color: var(--dark); font-size: 1.15rem; }
-        .counter-line { width: 24px; height: 1px; background: var(--muted); margin: 0 0.2rem; }
+        .counter-current { color: var(--dark); font-size: 1.1rem; }
+        .counter-line { width: 22px; height: 1px; background: var(--muted); margin: 0 0.2rem; }
 
         .progress-bar {
             position: fixed;
@@ -631,6 +638,10 @@
             .about-content p { font-size: 1rem; }
             .skills-list { margin-top: 1.5rem; gap: 0.5rem; }
             .skill-item { font-size: 0.8rem; padding: 0.4rem 0.9rem; }
+
+            h1 { font-size: clamp(2.5rem, 8vw, 5rem); }
+            h2 { font-size: clamp(1.8rem, 6vw, 3rem); }
+            .subtitle { font-size: clamp(0.95rem, 3vw, 1.1rem); }
         }
 
         /* ===== ДЕСКТОП ===== */
@@ -649,7 +660,7 @@
 
             .menu-panel { max-width: 380px; padding: 8vh 3vw; }
 
-            .menu-toggle { top: 3vh; right: 3vw; }
+            .menu-toggle { top: 3vh; right: 3vw; width: 46px; height: 46px; }
             .nav-arrows { bottom: 3vh; right: 3vw; }
             .nav-dots { bottom: 3vh; }
             .slide-counter { bottom: 3vh; left: 3vw; }
@@ -691,20 +702,20 @@
                 --slide-pad-x: 6vw;
             }
 
-            .slide-title::after { font-size: 8rem; bottom: 5vh; }
+            .slide-title::after { font-size: 7rem; bottom: 5vh; }
 
-            h1 { font-size: clamp(1.8rem, 6vw, 3rem); margin-bottom: 0.8rem; }
+            h1 { font-size: clamp(1.6rem, 6vw, 3rem); margin-bottom: 0.6rem; }
 
-            .subtitle { font-size: 0.85rem; }
+            .subtitle { font-size: 0.8rem; }
 
-            .slide-label { margin-bottom: 0.8rem; }
+            .slide-label { margin-bottom: 0.6rem; }
 
             .slide-about {
                 grid-template-columns: 1fr 1.5fr;
                 gap: 3vw;
             }
 
-            .about-photo { max-height: 60vh; aspect-ratio: auto; }
+            .about-photo { max-height: 60vh; aspect-ratio: auto; max-width: 180px; }
 
             .slide-project {
                 display: grid;
@@ -855,7 +866,7 @@
         <div class="slide slide-contact" data-slide="6">
             <p class="slide-label anim">Давайте работать</p>
             <h1 class="anim">Обсудим<br>ваш <em>проект</em>?</h1>
-            <p class="subtitle anim" style="color: rgba(255,255,255,0.6); margin-bottom: 0.8rem;">Открыта к новым проектам и коллаборациям</p>
+            <p class="subtitle anim" style="color: rgba(255,255,255,0.6); margin-bottom: 0.7rem;">Открыта к новым проектам и коллаборациям</p>
             <a href="mailto:polina.shumilova@design.ru" class="contact-email anim">polina.shumilova@design.ru</a>
             <ul class="contact-socials anim">
                 <li><a href="#" target="_blank">Behance</a></li>
